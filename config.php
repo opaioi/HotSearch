@@ -180,7 +180,7 @@ $site_config = [
     // ========================================================
     'seo_description'  => '聚合百度、微博、知乎、B站、抖音等多平台实时热搜榜单，一站看完全网热点。每日更新，免费使用。',
     'seo_keywords'     => '热搜榜,微博热搜,百度热搜,知乎热榜,B站热搜,抖音热搜,热点聚合,今日热榜,热点榜单,全网热点',
-    'seo_domain'       => 'https://ttdh.eu.org',   // 网站域名（末尾不要加斜杠）
+    'seo_domain'       => 'https://example.com',   // 网站域名（末尾不要加斜杠）
     'seo_type'         => 'website',          // 网站类型：website/blog/news
     'seo_og_image'     => '/assets/images/og-image.png',  // 社交分享预览图（建议 1200x630）
 ];
