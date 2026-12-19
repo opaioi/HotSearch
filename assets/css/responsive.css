@@ -1,0 +1,345 @@
+/**
+ * 响应式设计样式
+ * 基于 style.css 中的基础样式做媒体查询覆盖
+ * 
+ * 断点说明：
+ *   ≤ 768px  → 手机（单列，紧凑布局）
+ *   769-1024px → 平板（2列）
+ *   ≥ 1400px → 超大屏（加宽网格）
+ */
+
+
+/* ========================================
+   移动端适配 (max-width: 768px)
+   ======================================== */
+@media (max-width: 768px) {
+
+    /* ---------- 顶部导航栏 ---------- */
+    .header {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .header-left,
+    .header-brand-link {
+        gap: 8px;
+    }
+
+    .header-logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .site-title {
+        font-size: 15px;
+    }
+
+    .site-desc {
+        display: none;  /* 移动端隐藏副标题，省空间 */
+    }
+
+    .header-center {
+        display: none;
+    }
+
+    .header-right {
+        gap: 6px;
+    }
+
+    .header-icon-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .header-icon-btn .iconfont,
+    .header-icon-btn span.iconfont {
+        font-size: 15px;
+    }
+
+    /* ---------- 主内容区 ---------- */
+    .main-content {
+        padding: 0 10px 16px;
+    }
+
+    /* ---------- 热搜网格 - 强制单列 ---------- */
+    .hot-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+        max-width: 100%;
+    }
+
+    /* ---------- 卡片 ---------- */
+    .hot-card {
+        margin-bottom: 0;
+        border-radius: 10px;
+        height: 500px;   /* 移动端固定高度 */
+    }
+
+    .card-header {
+        padding: 10px 12px;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .card-title {
+        font-size: 15px;
+        gap: 6px;
+    }
+
+    .card-title .iconfont,
+    .card-title span.iconfont {
+        font-size: 17px;
+    }
+
+    .card-tag {
+        font-size: 12px;
+        padding: 2px 8px;
+    }
+
+    .card-source-link {
+        font-size: 12px;
+        padding: 2px 8px;
+    }
+
+    .card-body {
+        padding: 0;
+    }
+
+    /* ---------- 热搜列表 ---------- */
+    .hot-item {
+        padding: 4px 12px;
+    }
+
+    .rank {
+        width: 20px;
+        height: 20px;
+        font-size: 11px;
+        margin-right: 8px;
+    }
+
+    .hot-title {
+        font-size: 13px;
+    }
+
+    .hot-heat {
+        font-size: 11px;
+        margin-left: 8px;
+    }
+
+    /* ---------- 展开/折叠条 ---------- */
+    .hot-item-expand,
+    .hot-item-footer {
+        padding: 4px 12px;
+    }
+
+    .rank-expand {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+        margin-right: 8px;
+    }
+
+    .expand-title,
+    .hot-item-expand .expand-title {
+        font-size: 12px;
+    }
+
+    .expand-arrow {
+        font-size: 10px;
+        padding: 1px 5px;
+    }
+
+    /* ---------- 卡片底部 ---------- */
+    .card-footer {
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .update-time {
+        font-size: 11px;
+    }
+
+    .refresh-btn::before {
+        font-size: 13px;
+        margin-right: 3px;
+    }
+
+    /* ---------- 通知栏 ---------- */
+    .notice-bar {
+        margin: 12px 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .notice-icon { font-size: 16px; }
+    .notice-content { font-size: 12px; line-height: 1.5; }
+    .notice-extra { width: 100%; justify-content: flex-end; }
+    .notice-extra .test-link { padding: 5px 10px; font-size: 12px; }
+
+    /* ---------- 回到顶部按钮 ---------- */
+    .back-to-top {
+        bottom: 18px;
+        right: 18px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .back-to-top .iconfont,
+    .back-to-top span.iconfont {
+        font-size: 16px;
+    }
+
+    /* ---------- 页脚 ---------- */
+    .footer {
+        padding: 12px 15px;
+        font-size: 12px;
+        margin-top: 16px;
+    }
+
+    .status {
+        font-size: 12px;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* ---------- Toast 提示 ---------- */
+    .toast-message {
+        top: 70px;
+        font-size: 12px;
+        padding: 8px 16px;
+        max-width: 90%;
+    }
+}
+
+
+/* ========================================
+   小屏手机 (max-width: 380px)
+   针对 iPhone SE 等极小屏幕进一步缩小
+   ======================================== */
+@media (max-width: 380px) {
+    .header {
+        padding: 8px 10px;
+    }
+
+    .site-title {
+        font-size: 14px;
+    }
+
+    .header-icon-btn {
+        width: 30px;
+        height: 30px;
+    }
+
+    .hot-card {
+        border-radius: 10px;
+        height: 460px;   /* 小屏手机固定高度 */
+    }
+
+    .hot-item {
+        padding: 3px 10px;
+    }
+
+    .hot-title {
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 0 8px 12px;
+    }
+
+    .notice-bar {
+        margin: 10px 8px;
+        padding: 8px 10px;
+    }
+    .notice-content { font-size: 11px; }
+}
+
+
+/* ========================================
+   平板适配 (min-width: 769px) and (max-width: 1024px)
+   ======================================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .header {
+        padding: 12px 20px;
+    }
+
+    .site-title {
+        font-size: 18px;
+    }
+
+    .hot-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .hot-card {
+        border-radius: 10px;
+        height: 440px;   /* 平板固定高度 */
+    }
+
+    .card-header {
+        padding: 10px 14px;
+    }
+
+    .card-tag {
+        font-size: 12px;
+        padding: 3px 10px;
+    }
+
+    .card-source-link {
+        font-size: 12px;
+        padding: 3px 10px;
+    }
+
+    .card-footer {
+        padding: 8px 14px;
+    }
+
+    .refresh-btn {
+        font-size: 13px;
+        padding: 2px 9px;
+    }
+
+    .refresh-btn::before {
+        font-size: 14px;
+    }
+
+    .update-time {
+        font-size: 12px;
+    }
+
+    .hot-item {
+        padding: 4px 14px;
+    }
+
+    .hot-item-expand,
+    .hot-item-footer {
+        padding: 4px 14px;
+    }
+
+    .expand-title {
+        font-size: 12px;
+    }
+
+    .expand-arrow {
+        font-size: 10px;
+        padding: 1px 6px;
+    }
+
+    .notice-bar { margin: 15px 20px; }
+}
+
+
+/* ========================================
+   大屏幕适配 (min-width: 1400px)
+   ======================================== */
+@media (min-width: 1400px) {
+    .hot-grid {
+        max-width: 1600px;
+    }
+
+    .notice-bar { max-width: 1600px; }
+}

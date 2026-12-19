@@ -1,0 +1,1309 @@
+﻿/* ============================================================
+   热搜榜首页样式表（日间模式）
+   ============================================================
+   
+   文件说明：
+   - 本文件只放日间模式的基础样式
+   - 夜间模式样式 → theme-dark.css
+   - 响应式（手机/平板）→ responsive.css
+   - 平台图标颜色 → icon-color.css
+   - 通知栏样式 → notice-bar.css / notice-bar-dark.css / notice-bar-responsive.css
+   
+   新手阅读建议：
+   - 从上往下看，每个大模块都有注释说明
+   - 看不懂的属性可以先搜一下，注释里有"新手提示"的地方重点看
+   ============================================================ */
+
+
+/* ============================================================
+   0. 主题切换防闪烁
+   ============================================================ 
+   切换 data-theme 时，临时禁用所有元素的 transition 动画，
+   避免颜色/背景在过渡过程中产生视觉恍惚。
+   JS 中 setTheme() 会临时给 body 加 .no-theme-transition 类，
+   下一帧再移除，所以这个类只是瞬间生效。
+   ============================================================ */
+.no-theme-transition,
+.no-theme-transition * {
+    transition: none !important;
+    animation: none !important;
+}
+
+/* ============================================================
+   1. 全局重置（所有页面元素统一起点）
+   ============================================================ 
+   为什么要重置？因为不同浏览器对元素的默认 margin/padding 不一样，
+   重置后我们可以完全自己控制，避免浏览器差异导致的样式错乱。
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    /* 新手提示：box-sizing: border-box 表示 width/height 包含 padding 和 border，
+       这样算尺寸更直观，不用再加减 padding 了 */
+    box-sizing: border-box;
+}
+
+/* 双重保险：防止移动端任何元素溢出导致横向滚动条 */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* ============================================================
+   SEO：屏幕阅读器专用样式（隐藏但可访问）
+   ============================================================
+   .sr-only 会把元素藏起来，但屏幕阅读器（盲人用的工具）还能读到。
+   用于 SEO 重要但不想显示的元素，比如页面主标题。
+   ============================================================ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ============================================================
+   2. 页面主体（body 整体样式）
+   ============================================================ */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* 背景：暖粉灰渐变 —— 最底层（body）最暗，衬托白色卡片 */
+    background: linear-gradient(135deg, #ece3e8 0%, #e2d8de 100%);
+    min-height: 100vh;
+    color: #2d2a32;
+    /* 防止移动端任何元素溢出导致横向滚动条 */
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* ---------- 全局滚动条样式（日间模式）---------- */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0eaee;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c0b6bb;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a0969b;
+}
+
+
+/* ============================================================
+   3. 顶部导航栏（header）
+   ============================================================
+   结构：左侧 Logo + 标题 | 中间 时间日期 | 右侧 功能按钮
+   使用 sticky 定位，滚动时固定在顶部
+   ============================================================ */
+.header {
+    background: #ffffff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* 新手提示：position: sticky 粘在顶部，滚动时不消失 */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #e2d8de;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- 左侧：Logo + 站点标题 ---------- */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* 整个 Logo+标题 区域是一个链接，点击跳首页 */
+.header-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.header-brand-link:hover {
+    opacity: 0.85;
+}
+
+.header-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.header-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.site-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1f2937;
+    line-height: 1.2;
+}
+
+.site-desc {
+    font-size: 12px;
+    color: #888888;
+    line-height: 1.2;
+}
+
+/* ---------- 中间：时间日期 ---------- */
+.header-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.header-time {
+    font-size: 15px;
+    font-weight: 500;
+    color: #333333;
+}
+
+.header-date {
+    font-size: 12px;
+    color: #888888;
+}
+
+/* ---------- 右侧：功能按钮（夜间模式/设置/测试）---------- */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #e8e0e4;
+    background: #f5eff3;
+    color: #6b5f66;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 18px;
+    padding: 0;
+}
+
+.header-icon-btn:hover {
+    background: #ebe3e7;
+    color: #2d2a32;
+    border-color: #ded4da;
+}
+
+.header-icon-btn .iconfont {
+    font-size: 18px;
+}
+
+
+/* ============================================================
+   4. 通知栏（已合并至此）
+   ============================================================ */
+
+.notice-bar {
+    background: #ffffff;
+    margin: 20px 30px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #ffe5e7;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.notice-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    /* 让图标和右边文字垂直居中对齐 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(245, 34, 45, 0.1);
+    color: #f5222d;
+}
+
+.notice-content {
+    flex: 1;
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.6;
+}
+
+/* 通知栏内联样式搬迁 */
+.notice-refresh-icon { font-size: 12px; }
+.notice-source { color: #888888; font-size: 12px; }
+.notice-repo   { color: #888888; font-size: 12px; }
+.notice-content a { font-weight: 700; text-decoration: none; color: #667eea; }
+.notice-content a:hover { text-decoration: none; }
+
+.notice-content p {
+    margin-bottom: 4px;
+}
+
+.notice-extra {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.notice-extra .test-link {
+    display: inline-block;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.notice-extra .test-link:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.notice-content .src-list {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   5. 主内容区 + 卡片网格布局
+   ============================================================ 
+   网格布局用 CSS Grid，自动适应屏幕宽度：
+   - 桌面端：多列并排
+   - 平板端：2列
+   - 手机端：1列
+   ============================================================ */
+.main-content {
+    padding: 0 30px 30px;
+}
+
+/* 卡片网格容器 */
+.hot-grid {
+    display: grid;
+    /* 新手提示：auto-fill 自动填充，minmax(280px, 1fr) 每列最小280px，最大平分 */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+    /* 新手提示：align-items: start 让每一行的卡片顶部对齐，
+       不会因为某张卡片内容多而把整行都拉高 */
+    align-items: start;
+}
+
+
+/* ============================================================
+   6. 热搜卡片（单个卡片整体结构）
+   ============================================================
+   卡片结构（从上到下）：
+     card-header  → 顶部标题栏（固定高度，不随内容变）
+     card-body    → 中间内容区（滚动容器，超出就滚动）
+     card-footer  → 底部时间+刷新（固定高度，不随内容变）
+   
+   新手提示：卡片用 flex 列布局，header 和 footer 固定高度（flex-shrink:0），
+   body 用 flex:1 占满剩余空间，这样整体高度就固定了。
+   ============================================================ */
+.hot-card {
+    background: #f2eaf0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    border: 1px solid #d9cfd4;
+    display: flex;
+    flex-direction: column;
+    height: 420px;   /* PC 端固定高度，所有模块等高 */
+    /* ⚠️ 重要：作为 .hot-grid 的 grid child，必须 min-width:0
+       否则长标题的固有宽度会撑开卡片，导致整个 grid 布局错乱 */
+    min-width: 0;
+}
+
+/* ---------- 卡片头部（平台名称 + 标签）---------- */
+.card-header {
+    padding: 10px 16px;
+    border-bottom: 1px solid #e0d6dc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+/* 平台名链接（原先是 span，改成 a 利于 SEO） */
+.card-title-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.card-title-link:hover {
+    color: #667eea;
+}
+
+/* iconfont 图标基础样式 */
+span.iconfont,
+.iconfont {
+    font-size: 20px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.card-tag {
+    font-size: 12px;
+    color: #6b5f66;
+    background: #f5eff3;
+    box-shadow: inset 0 0 0 1px #d4c9ce;
+    padding: 3px 10px;
+    border-radius: 10px;
+}
+
+.card-tag-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.card-source-link {
+    font-size: 12px;
+    color: #888888;
+    background: #fafafa;
+    border: 1px solid #d9d9d9;
+    padding: 3px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.card-source-link:hover {
+    color: #1890ff;
+    border-color: #91d5ff;
+    background: #e6f7ff;
+}
+
+/* ---------- 卡片内容区 ---------- 
+   固定撑满 header/footer 之间的空间（flex:1）
+   折叠态 overflow:hidden（不滚）
+   展开态 overflow-y:auto（内部滚）
+   
+   内部：hot-list 用 grid-template-rows: repeat(11, 1fr) 永远 11 等分
+   不管数据源有几条，11 行固定存在
+   
+   ⚠️ 关键：min-width:0 + width:100% —— 防止子元素（长标题）撑宽容器！
+      flex 子项默认 min-width:auto，长内容会无视父级宽度约束直接撑开。
+      这是 CSS 里最经典的"为什么 flex 不截断文字"陷阱。
+*/
+.card-body {
+    padding: 0;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+/* 展开态：可滚动 */
+.hot-card[data-expanded="1"] .card-body {
+    overflow-y: auto;
+}
+
+/* 热搜列表：11 行 grid（10 条数据 + 1 行展开条占位） */
+.hot-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    /* ===== 纵向约束（修高度溢出）===== */
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    /* ===== 横向约束（修宽度溢出 —— 这次的根因！）===== */
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    display: grid;
+    grid-template-rows: repeat(11, 1fr);
+    /* grid 默认 min-content 对齐，必须加这个让 cell 被父级宽度约束 */
+    grid-template-columns: 1fr;
+    /* 折叠态：不要 overflow:hidden，它会裁掉 expand-bar 的 border
+       让父级 .card-body 的 overflow:hidden 来裁剪就行 */
+    overflow: visible;
+}
+/* 展开态：取消 grid，恢复 flex column + expand-bar 沉底 */
+.hot-card[data-expanded="1"] .hot-list {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+}
+
+/* 展开/折叠控制条（在 hot-list 内部，grid 自动分配 1/11 高度） */
+.card-expand-bar {
+    margin: 0;
+    /* 作为 <li> 需要隐藏序号 */
+    list-style: none;
+    /* border 算进 grid 分配的高度，和 .hot-item 完全等高 */
+    box-sizing: border-box;
+    /* ===== 纵向 + 横向双重约束 ===== */
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+}
+/* 占位模式：数据 ≤ displayLimit 时，展开条留空位但不显示 */
+.card-expand-bar.is-placeholder {
+    visibility: hidden;
+    pointer-events: none;
+}
+/* 展开态：取消等分，沉到底部 */
+.hot-card[data-expanded="1"] .card-expand-bar {
+    margin-top: auto;
+    height: auto;
+    min-height: unset;
+    overflow: visible;
+}
+.hot-card[data-expanded="1"] .hot-item {
+    height: auto;
+    min-height: unset;
+    overflow: visible;
+}
+
+/* ---------- 卡片内部滚动条样式（比全局细一点）---------- */
+.card-body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.card-body::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 4px 0;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+    background: #c0b6bb;
+    border-radius: 2px;
+}
+
+.card-body::-webkit-scrollbar-thumb:hover {
+    background: #a0969b;
+}
+
+/* Firefox 滚动条 */
+.card-body {
+    scrollbar-width: thin;
+    scrollbar-color: #c0b6bb transparent;
+}
+
+
+/* ============================================================
+   7. 热搜列表（单条数据样式）
+   ============================================================
+   每条结构：排名数字 + 标题 + 热度值
+   ============================================================ */
+.hot-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 16px;
+    /* 透明上下 border：与 .hot-item-expand 的 border-top/bottom 各1px 对齐，
+       确保 border-box 下 padding+border 总量一致，
+       这样 grid 分配给每个 child 的高度里，内容区空间相同 */
+    border-top: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s;
+    /* ===== grid child 纵向 + 横向双重约束 ===== */
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+    /* 注意：不要加 overflow:hidden —— 会裁掉 tooltip（现在 tooltip 已改 JS 版但保持一致）
+       截断内容由内部 .hot-title 自己处理 */
+}
+
+/* 展开态：恢复自然高度 */
+.hot-card[data-expanded="1"] .hot-item {
+    display: flex;
+    height: auto;
+    min-height: unset;
+}
+
+.hot-item:hover {
+    background: #fafafa;
+}
+
+/* ---------- 左侧：排名数字 ---------- */
+.rank {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+/* 前三名特殊颜色（红橙黄渐变） */
+.rank.top1 {
+    background: #ff4d4f;
+    color: #ffffff;
+}
+
+.rank.top2 {
+    background: #ff7a45;
+    color: #ffffff;
+}
+
+.rank.top3 {
+    background: #ffa940;
+    color: #ffffff;
+}
+
+/* 第4名及以后：灰色背景 */
+.rank:not(.top1):not(.top2):not(.top3) {
+    background: #d4c9ce;
+    color: #4b4046;
+}
+
+/* ---------- 中间：热搜标题（<a> 标签，给爬虫追踪链接）---------- */
+.hot-title {
+    flex: 1;
+    /* a 标签必须 block 才能让 ellipsis 生效 */
+    display: block;
+    /* 关键：min-width:0 让 flex:1 真正生效 —— flex 子项默认 min-width:auto，
+       长标题不会被压缩到内容宽度以下，会把右侧 .hot-heat 挤出容器！ */
+    min-width: 0;
+    font-size: 14px;
+    color: #222222;
+    text-decoration: none;  /* a 标签默认有下划线，必须去掉 */
+    /* 新手提示：这三行组合实现"文字超出显示省略号"效果 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.hot-item:hover .hot-title {
+    color: #fb7299;
+    /* hover 时标题向右移动4px，增加交互感 */
+    transform: translateX(4px);
+}
+
+/* ---------- 右侧：热度值 ---------- */
+.hot-heat {
+    font-size: 12px;
+    color: #666666;
+    margin-left: 10px;
+    /* 关键：固定在右侧不参与 flex 压缩
+       6列窄卡时 title 再挤也不会把热度值挤掉 */
+    flex: 0 0 auto;
+    white-space: nowrap;     /* 防止数字/单位换行 */
+    /* inline-flex 让火苗图标和数字精确垂直居中对齐 */
+    display: inline-flex;
+    align-items: center;
+    text-align: right;
+}
+
+.hot-heat .icon-xiaohuomiao {
+    color: #ff4d4f;
+    font-size: 12px;
+    margin-right: 2px;
+    /* flex 容器里不需要 vertical-align */
+}
+
+/* 知乎日报：阅读时长（📖 N分钟），换个偏暖的颜色 */
+.hot-heat.hot-readtime {
+    color: #c77dff;
+    font-size: 11px;
+}
+
+/* 第一财经：周榜 TOP 徽章，做成胶囊样式 */
+.hot-heat.hot-badge {
+    font-size: 10px;
+    color: #b8860b;
+    background: linear-gradient(135deg, #fff8e1, #ffe082);
+    border: 1px solid #ffd54f;
+    border-radius: 10px;
+    padding: 1px 6px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   8. 展开 / 折叠 控制条
+   ============================================================
+   有两种状态，用不同的类名区分：
+   
+   .hot-item-expand → 折叠状态（紫色背景，显示"展开全部 N 条"）
+   .hot-item-footer → 展开状态（绿色背景，显示"已展开全部，点击折叠"）
+   
+   新手提示：这两个类名是平级的，不是父子关系，
+   都是加在 .card-expand-bar 那个 div 上的，二选一。
+   ============================================================ */
+
+/* ---------- 折叠状态：绿色"展开全部"条（与展开态、暗黑模式统一） ---------- */
+.hot-item-expand {
+    display: flex;
+    align-items: center;
+    padding: 4px 16px;
+    background: linear-gradient(90deg, #f6ffed 0%, #eaffdb 100%);
+    border-top: 1px solid #b7eb8f;
+    border-bottom: 1px solid #b7eb8f;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.15s;
+}
+
+.hot-item-expand:hover {
+    background: #d9f7be;
+}
+
+/* 左侧小图标（绿色渐变方块，与 .rank 尺寸对齐 → 视觉上等高） */
+.rank-expand {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+    color: #ffffff;
+    border-radius: 4px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.rank-expand .iconfont {
+    font-size: 11px;
+}
+/* 折叠态：箭头旋转 -90° 朝右（▶），暗示"点我看更多" */
+.hot-item-expand .rank-expand .iconfont {
+    transform: rotate(-90deg);
+}
+/* 展开态：朝上（↑），默认方向不用改 */
+
+/* 中间标题文字 */
+.hot-item-expand .expand-title {
+    flex: 1;
+    font-size: 12px;
+    color: #389e0d;
+}
+
+/* 右侧"点击展开"小标签 */
+.hot-item-expand .expand-arrow {
+    font-size: 10px;
+    color: #52c41a;
+    background: #ffffff;
+    padding: 1px 6px;
+    border-radius: 8px;
+    border: 1px solid #b7eb8f;
+    margin-left: 8px;
+    flex-shrink: 0;
+    font-weight: 500;
+}
+
+.hot-item-expand:hover .expand-arrow {
+    background: #f6ffed;
+    border-color: #52c41a;
+}
+
+/* ---------- 展开状态：绿色"已展开全部"条 ---------- */
+.hot-item-footer {
+    display: flex;
+    align-items: center;
+    padding: 4px 16px;
+    background: linear-gradient(90deg, #f0fff0 0%, #e6f7e6 100%);
+    border-top: 1px solid #d4ead4;
+    border-bottom: 1px solid #d4ead4;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.15s;
+}
+
+.hot-item-footer:hover {
+    background: #d9f7be;
+}
+
+.hot-item-footer .footer-title {
+    flex: 1;
+    font-size: 12px;
+    color: #52c41a;
+}
+
+.hot-item-footer .footer-heat {
+    font-size: 11px;
+    color: #389e0d;
+    margin-left: 8px;
+}
+
+
+/* ============================================================
+   9. 卡片底部（更新时间 + 刷新按钮）
+   ============================================================ */
+.card-footer {
+    padding: 7px 16px;
+    border-top: 1px solid #d8cdd3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.update-time {
+    font-size: 13px;
+    color: #666666;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
+/* ---------- 刷新按钮 ---------- */
+.refresh-btn {
+    background: #fff8fa;
+    border: 1px solid #c4b8bf;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    color: #5a4e55;
+    font-weight: 500;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+/* 刷新图标（用 ::before 伪元素 + iconfont 实现） */
+.refresh-btn::before {
+    content: '\e782';
+    font-family: 'iconfont' !important;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin-right: 0; /* gap 已处理 */
+    font-size: 14px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+    color: #7a6e75;
+}
+
+.refresh-btn:hover {
+    background: #f0e7ec;
+    border-color: #a898a0;
+    color: #2d2a32;
+}
+
+/* hover 时图标旋转 180 度 */
+.refresh-btn:hover::before {
+    transform: rotate(180deg);
+    color: #5a4e55;
+}
+
+.refresh-btn:active {
+    background: #ebebeb;
+}
+
+/* 加载中状态（禁用 + 旋转动画） */
+.refresh-btn:disabled {
+    background: #f5f5f5;
+    color: #bbbbbb;
+    cursor: not-allowed;
+    border-color: #e0e0e0;
+    opacity: 0.7;
+}
+
+.refresh-btn:disabled::before {
+    /* 新手提示：spin 动画在下面 @keyframes 定义，1秒一圈无限循环 */
+    animation: spin 1s linear infinite;
+    color: #bbbbbb;
+}
+
+/* 旋转动画（刷新按钮加载中用） */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- 加载 / 错误提示 ---------- */
+.loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666666;
+    font-size: 14px;
+}
+
+.error {
+    text-align: center;
+    padding: 40px 20px;
+    color: #ff4d4f;
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   10. 页脚
+   ============================================================ */
+.footer {
+    background: #ffffff;
+    padding: 16px 30px;
+    margin-top: 20px;
+    border-top: 1px solid #e2d8de;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* justify-content:center：让绿点+运行正常+耗时+状态面板 整团紧凑居中 */
+    justify-content: center;
+    font-size: 13px;
+    color: #666666;
+    line-height: 1;
+}
+
+/* .status 直接子 span 统一用 flex 居中，解决匿名文本节点行高不一致问题 */
+.status > span {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #52c41a;
+    border-radius: 50%;
+    /* 呼吸灯动画，2秒一次 */
+    animation: pulse 2s infinite;
+}
+
+/* 呼吸灯动画（状态点用） */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* 底部状态面板链接（小绿点 + 悬停下划线）
+   字号继承父级 .status 的 13px，与「服务运行正常」对齐 */
+.footer-status-link {
+    color: #52c41a;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+.footer-status-link:hover {
+    color: #389e0d;
+    text-decoration: underline;
+}
+.footer-status-link .status-dot {
+    animation: pulse 2s infinite;
+}
+
+
+/* ============================================================
+   11. 回到顶部按钮
+   ============================================================
+   固定在右下角，滚动超过 300px 时显示
+   紫色渐变，和展开条同色系
+   ============================================================ */
+.back-to-top {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 44px;
+    height: 44px;
+    /* 紫色渐变，和展开条左侧图标同色系 */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    /* 默认隐藏，JS 滚动超过 300px 时加 .visible 显示 */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.back-to-top .iconfont {
+    font-size: 18px;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    border-color: #667eea;
+    color: #ffffff;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.6);
+}
+
+
+/* ============================================================
+   12. 平台图标颜色（已移至单独文件）
+   ============================================================
+   见：assets/css/icon-color.css
+   ============================================================ */
+
+
+/* ============================================================
+   13. Toast 提示（右上角/顶部弹出提示）
+   ============================================================
+   三种类型：
+   - toast-success（绿色左边框）→ 成功提示
+   - toast-error（红色左边框）  → 错误提示
+   - toast-info（蓝色左边框）   → 信息提示
+   
+   JS 里调用 showToast() 函数显示
+   ============================================================ */
+.toast-message {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #ffffff;
+    padding: 10px 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 13px;
+    color: #333333;
+    z-index: 10000;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    /* 默认紫色左边框（info 风格） */
+    border-left: 4px solid #667eea;
+}
+
+.toast-message.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast-message.toast-success {
+    border-left-color: #52c41a;
+    color: #52c41a;
+}
+
+.toast-message.toast-error {
+    border-left-color: #ff4d4f;
+    color: #ff4d4f;
+}
+
+.toast-message.toast-info {
+    border-left-color: #1890ff;
+    color: #1890ff;
+}
+
+
+/* ============================================================
+   14. Tooltip（JS 动态版）
+   ============================================================
+   旧方案：CSS 伪元素 [data-tooltip]::before
+     → 问题：被 .card-body overflow:hidden 裁掉
+   
+   新方案：JS 创建 <div class="js-tooltip"> 插入 <body>
+     → 用 position: fixed 定位，完全不受父级 overflow 限制
+   ============================================================ */
+
+/* 禁用旧的 CSS 伪元素 tooltip（改用 JS 版） */
+[data-tooltip]::before,
+[data-tooltip]::after {
+    display: none !important;
+}
+
+/* JS 版 tooltip */
+.js-tooltip {
+    position: fixed;
+    z-index: 9999;
+    background: #1a1a2e;
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    max-width: 320px;
+    white-space: normal;        /* 允许换行，长标题不会超出视口 */
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 0.15s, transform 0.15s, visibility 0s linear 0.15s;
+    pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+}
+
+.js-tooltip.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 0.12s, transform 0.12s, visibility 0s;
+}
+
+
+/* ============================================================
+   15. 响应式设计（已移至单独文件）
+   ============================================================
+   见：assets/css/responsive.css
+   ============================================================ */
+
+/* ============================================================
+   16. 夜间模式样式（已移至单独文件）
+   ============================================================
+   见：assets/css/theme-dark.css
+   ============================================================ */
+
+/* ---------- 内联样式搬迁：index.php + home/footer.php ---------- */
+
+/* 闪电图标：页面加载/生成耗时前 */
+.gen-time-bolt {
+    font-size: 12px;
+    vertical-align: middle;
+    margin-right: 2px;
+}
+
+/* 卡片内联图标：错误/空数据前缀 */
+.card-inline-icon {
+    margin-right: 4px;
+}
+
+/* 热度火苗图标 */
+.hot-fire-icon {
+    font-size: 12px;
+    margin-right: 2px;
+}
+
+/* 更新时间前缀图标 */
+.update-time-icon {
+    font-size: 12px;
+    margin-right: 3px;
+}
+
+/* ---- home/footer.php ---- */
+
+/* 页脚生成时间（inline-flex 让闪电图标和文字精确居中对齐） */
+.footer-gen-time {
+    margin-left: 12px;
+    font-size: 12px;
+    color: #999999;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    gap: 2px;
+}
+
+/* 闪电图标（iconfont 字体行高和普通文字不同，强制 line-height:1 消除偏差） */
+.footer-gen-time .gen-time-bolt {
+    font-size: 12px;
+    line-height: 1;
+    margin-right: 0; /* gap 已处理间距 */
+}
+
+/* 纯文字部分也统一行高 */
+.footer-gen-time .gen-time-text {
+    line-height: 1;
+}
+
+/* footer-flex-push：不再推右，让 justify-content:center 统一居中 */
+.footer-flex-push {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* 状态面板前的小圆点（比左边那个 8px 稍小） */
+.footer-status-dot {
+    width: 6px;
+    height: 6px;
+}
+
+
+/* ============================================================
+   17. 广告样式
+   ============================================================ */
+
+/* ---- 通用：广告角标 ---- */
+.ad-badge {
+    position: absolute;
+    background: rgba(102, 126, 234, 0.85);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    z-index: 5;
+    letter-spacing: 1px;
+}
+
+/* ---- 顶部 banner ---- */
+.ad-banner {
+    display: block;
+    max-width: 1600px;      /* 和 .hot-grid / .footer-content 同步 */
+    margin: 16px auto;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s ease;
+    text-decoration: none;
+}
+.ad-banner:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+.ad-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 120px;
+    object-fit: cover;
+}
+.ad-banner .ad-badge {
+    top: 6px;
+    left: 6px;
+}
+
+/* ---- 中间插卡广告 ---- */
+.ad-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.ad-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(102, 126, 234, 0.35) !important;
+}
+.ad-card .ad-badge {
+    top: 8px;
+    right: 8px;
+    left: auto;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+}
+.ad-card-img-wrap {
+    flex: 1;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 12px 12px 4px;
+}
+.ad-card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+.ad-card-footer {
+    padding: 10px 14px 14px;
+    color: #fff;
+    text-align: center;
+}
+.ad-card-title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* ---- 夜间模式适配（ad-card 保持品牌色，banner 保持原样）---- */
+[data-theme="dark"] .ad-card {
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.25);
+}
+[data-theme="dark"] .ad-banner {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 响应式：移动端 banner 更紧凑 */
+@media (max-width: 768px) {
+    .ad-banner {
+        margin: 12px 10px;
+        border-radius: 6px;
+    }
+    .ad-banner img {
+        max-height: 70px;
+    }
+}
+
+/* ---- footer sitemap 分隔符 ---- */
+.footer-sep {
+    margin: 0 10px;
+    color: #ccc;
+    font-size: 12px;
+    line-height: 1;
+}
