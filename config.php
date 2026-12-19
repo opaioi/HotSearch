@@ -103,7 +103,7 @@ $site_config = [
     // 3.5 外部链接（notice-bar 等位置使用的可配置链接）
     // ========================================================
     'api_doc_link'     => '/apidoc',                              // API 文档链接（站内 clean URL）
-    'github_repo_link' => 'https://github.com/yourname/hotsearch-web',  // 开源仓库地址
+    'github_repo_link' => 'https://github.com/opaioi/HotSearch',  // 开源仓库地址
 
 
     // ========================================================

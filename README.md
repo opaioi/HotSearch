@@ -22,7 +22,7 @@
 
 phpStudy / 宝塔 / 任何 LNMP 环境，把整个项目丢进 Web 根目录。
 
-**2. Nginx 配置**
+**2. Nginx 配置**（必做）
 
 - Apache：无需做任何配置，开箱即用
 - 宝塔：打开 [nginx.conf](nginx.conf)，复制 server{} 内容粘到面板站点配置里
